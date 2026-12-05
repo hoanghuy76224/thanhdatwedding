@@ -1,0 +1,129 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin RSVP · Thành Đạt &amp; Lam Điền (VN-1601)</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2537;--slate:#334E68;--gold:#C5A059;--bg:#F0EFEA;--line:#E4DFD4;--mute:#6B7C8D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 14px/1.55 'Be Vietnam Pro',sans-serif;color:var(--navy);background:var(--bg)}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+h1{font:700 32px 'Cormorant Garamond',serif;color:var(--navy);text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:12.5px;margin:4px 0 18px;font-family:'JetBrains Mono',monospace;letter-spacing:.08em}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:8px 16px;border-radius:99px;font:600 13px inherit;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#F4EFE6}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font:700 22px 'Cormorant Garamond',serif;color:var(--navy);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:700 26px 'JetBrains Mono',monospace;color:var(--navy)}
+.stat small{color:var(--mute);font-size:11.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FAF9F6;color:var(--navy);min-width:0}
+input,textarea{flex:1}
+textarea{width:100%;resize:vertical}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;font:600 13px inherit;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#F4EFE6;color:var(--navy);border:1px solid rgba(197,160,89,.45)}
+.btn.sm{padding:6px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.yes{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.no{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.wish{color:var(--slate);font-size:12.5px;margin-top:3px}
+.link{font-size:12px;color:var(--mute);word-break:break-all}
+.hide{display:none!important}.empty{color:var(--mute);text-align:center;padding:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+#lock{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#lock form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;width:100%;max-width:340px;text-align:center}
+#lock input{width:100%;margin:14px 0 10px}#lock .btn{width:100%}
+#lerr{color:#B45309;font-size:12.5px;min-height:18px;margin-top:8px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:2px 0}}
+</style></head><body>
+<div id="lock"><form id="lf"><h1>Thành Đạt &amp; Lam Điền</h1><div class="sub">FLIGHT VN-1601 · ADMIN</div><input id="lp" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị"><button class="btn">Đăng nhập</button><div id="lerr"></div></form></div>
+<div class="wrap">
+<h1>Thành Đạt &amp; Lam Điền</h1><div class="sub">FLIGHT VN-1601 · QUẢN LÝ CHECK-IN &amp; LINK MỜI</div>
+<div class="tabs"><button class="on" data-t="rsvp">Check-in &amp; Lời chúc</button><button data-t="guest">Tạo link mời</button></div>
+
+<section id="t-rsvp">
+<div class="stats">
+  <div class="stat"><b id="s1">0</b><small>Lượt check-in</small></div>
+  <div class="stat"><b id="s2">0</b><small>Sẵn sàng cất cánh</small></div>
+  <div class="stat"><b id="s3">0</b><small>Tổng hành khách</small></div>
+  <div class="stat"><b id="s4">0</b><small>Gửi lời chúc từ xa</small></div>
+</div>
+<div class="card">
+  <div class="row" style="margin-bottom:10px">
+    <input id="q" placeholder="Tìm tên hành khách…">
+    <select id="ft"><option value="">Tất cả</option><option value="co">Sẵn sàng cất cánh</option><option value="khong">Gửi lời chúc từ xa</option></select>
+    <button class="btn ghost" id="csv">Xuất Excel / CSV</button>
+  </div>
+  <table><thead><tr><th>Hành khách</th><th>Trạng thái</th><th>Số ghế</th><th>Thời gian</th><th></th></tr></thead><tbody id="tb"><tr><td colspan="5" class="empty">Đang tải…</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="t-guest" class="hide">
+<div class="card"><h2>Tạo link mời cá nhân hóa</h2>
+  <textarea id="gl" rows="4" placeholder="Mỗi dòng một tên khách, ví dụ:&#10;Gia đình chú Hùng&#10;Anh Minh Anh&#10;Tổ bay SGN"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="add">Tạo link</button><span style="color:var(--mute);font-size:12.5px;align-self:center">Không nhập tên thì thiệp hiện Kính gửi quý gia đình</span></div>
+</div>
+<div class="card"><h2>Danh sách link mời</h2>
+  <div class="row" style="margin-bottom:10px"><button class="btn ghost sm" id="cpall">Copy tất cả</button><button class="btn ghost sm" id="clr">Xóa danh sách</button></div>
+  <div id="gls"></div>
+</div>
+</section>
+</div>
+<div id="toast"></div>
+<script type="module">
+const $=s=>document.querySelector(s),BASE='https://thanhdatwedding.khunglongcon.com/',COL='rsvp_thanhdat';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#t-rsvp').classList.toggle('hide',b.dataset.t!=='rsvp');
+  $('#t-guest').classList.toggle('hide',b.dataset.t!=='guest');
+});
+
+/* Password: thanhdat1601 */
+const PASS_PLAIN='thanhdat1601';
+let ok=false;try{ok=sessionStorage.getItem('td_ok')==='1'}catch(e){}
+async function start(){
+  let rows=[];
+  const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+  const db=F.getFirestore(A.initializeApp({apiKey:'AIzaSyDKojhw5-SFWukGSN_oSjw5vxJngrfIogo',authDomain:'vo-iu-dino-848d2.firebaseapp.com',projectId:'vo-iu-dino-848d2'}));
+  const fmt=d=>d?d.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
+  function render(){
+    const q=$('#q').value.trim().toLowerCase(),ft=$('#ft').value;
+    const yes=rows.filter(r=>r.attend==='co');
+    $('#s1').textContent=rows.length;
+    $('#s2').textContent=yes.length;
+    $('#s3').textContent=yes.reduce((a,r)=>a+(+r.count||1),0);
+    $('#s4').textContent=rows.filter(r=>r.attend==='khong').length;
+    const v=rows.filter(r=>(!ft||r.attend===ft)&&(!q||String(r.name).toLowerCase().includes(q)));
+    $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.wish?`<div class="wish">${esc(r.wish)}</div>`:''}</td><td><span class="tag ${r.attend==='co'?'yes':'no'}">${r.attend==='co'?'Sẵn sàng cất cánh':'Gửi lời chúc từ xa'}</span></td><td>${r.attend==='co'?(+r.count||1):'-'}</td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Chưa có hành khách nào check-in</td></tr>';
+  }
+  F.onSnapshot(F.query(F.collection(db,COL),F.orderBy('createdAt','desc')),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id,t:d.data().createdAt?.toDate?.()}));render()},()=>{$('#tb').innerHTML='<tr><td colspan="5" class="empty">Không tải được dữ liệu (kiểm tra Firestore Rules)</td></tr>'});
+  ['#q','#ft'].forEach(k=>$(k).oninput=render);
+  $('#tb').onclick=async e=>{const id=e.target.dataset.x;if(!id)return;if(!confirm('Xóa lượt check-in này?'))return;try{await F.deleteDoc(F.doc(db,COL,id));toast('Đã xóa')}catch(err){toast('Không xóa được')}};
+  $('#csv').onclick=()=>{
+    const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+    const t='\uFEFFTên hành khách,Trạng thái,Số ghế,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend==='co'?'Sẵn sàng cất cánh':'Gửi lời chúc từ xa',r.attend==='co'?(+r.count||1):0,r.wish,fmt(r.t)].map(c).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='rsvp-thanh-dat-vn1601.csv';a.click();
+  };
+  const KEY='thanhdat_guests';let gs=[];try{gs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(gs))}catch(e){}};
+  const mk=n=>BASE+'?to='+encodeURIComponent(n.trim().replace(/\s+/g,'_'));
+  function rg(){$('#gls').innerHTML=gs.length?'<table><tbody>'+gs.map((g,i)=>`<tr><td><b>${esc(g)}</b><div class="link">${esc(mk(g))}</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-c="${i}">Copy</button> <button class="btn ghost sm" data-d="${i}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Chưa có tên nào</div>'}
+  $('#add').onclick=()=>{const ns=$('#gl').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!ns.length)return;ns.forEach(n=>gs.unshift(n));$('#gl').value='';save();rg();if(ns.length===1)copy(mk(ns[0]))};
+  $('#gls').onclick=e=>{const c=e.target.dataset.c,d=e.target.dataset.d;if(c!=null)copy(mk(gs[c]));if(d!=null){gs.splice(d,1);save();rg()}};
+  $('#cpall').onclick=()=>gs.length&&copy(gs.map(g=>g+': '+mk(g)).join('\n'));
+  $('#clr').onclick=()=>{if(confirm('Xóa toàn bộ danh sách link?')){gs=[];save();rg()}};
+  rg();
+}
+if(ok){$('#lock').remove();start()}
+else{$('#lf').onsubmit=e=>{e.preventDefault();if($('#lp').value===PASS_PLAIN){try{sessionStorage.setItem('td_ok','1')}catch(err){}$('#lock').remove();start()}else{$('#lerr').textContent='Sai mật khẩu'}}}
+</script></body></html>
