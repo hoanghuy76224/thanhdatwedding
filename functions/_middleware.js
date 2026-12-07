@@ -15,7 +15,7 @@ export async function onRequest(context) {
 
   if (!guest) return res;
 
-  const ogTitle = `Kính gửi ${guest} · Thiệp cưới Thành Đạt &amp; Lam Điền (VN-1601)`;
+  const ogTitle = `Kính gửi ${guest} / Thiệp cưới Thành Đạt &amp; Lam Điền (VN-1601)`;
   let html = await res.text();
   html = html.replace(
     /<meta property="og:title" content="[^"]*">/,
