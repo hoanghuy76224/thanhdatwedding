@@ -463,8 +463,15 @@ button{cursor:pointer}
   #scrollBar{display:none}
 }
 </style>
+<style>
+#bgmBtn{position:fixed;right:14px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid #C5A059;background:#0F2537;color:#F3D99A;font-size:20px;cursor:pointer;display:none}
+#bgmBtn.show{display:block}#bgmBtn.playing span{display:inline-block;animation:bgmSpin 4s linear infinite}#bgmBtn:not(.playing){opacity:.6}
+@keyframes bgmSpin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body class="locked">
+<audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
+<button id="bgmBtn" type="button" aria-label="Bật hoặc tắt nhạc"><span>♫</span></button>
 
 <div id="scrollBar" aria-hidden="true"></div>
 <div class="preview-badge">Bản xem thử / Demo</div>
@@ -872,11 +879,18 @@ fit();
 let opened=false;
 function openPassport(){
   if(opened)return;opened=true;
+  $('#bgmBtn').classList.add('show');bgm.play().catch(()=>{});
   $('#ppStage').classList.add('opened');
   $('#pp').classList.add('open');
   setTimeout(()=>{$('#intro').classList.add('done');document.body.classList.remove('locked');fit();revealVisible()},1650);
   setTimeout(()=>$('#intro').remove(),2650);
 }
+const bgm=$('#bgm');
+let bgmWas=false;
+bgm.onplay=()=>$('#bgmBtn').classList.add('playing');
+bgm.onpause=()=>$('#bgmBtn').classList.remove('playing');
+$('#bgmBtn').onclick=()=>{if(bgm.paused)bgm.play().catch(()=>{});else bgm.pause()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmWas=!bgm.paused;bgm.pause()}else if(bgmWas)bgm.play().catch(()=>{})});
 $('#ppStage').onclick=openPassport;
 $('#ppStage').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPassport()}};
 
