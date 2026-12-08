@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin RSVP · Thành Đạt &amp; Lam Điền (VN-1601)</title>
+<title>Admin RSVP · Thành Đạt &amp; Lam Điền (ĐĐ-1601)</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0F2537;--slate:#334E68;--gold:#C5A059;--bg:#F0EFEA;--line:#E4DFD4;--mute:#6B7C8D}
@@ -42,9 +42,9 @@ th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;let
 #lerr{color:#B45309;font-size:12.5px;min-height:18px;margin-top:8px}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:2px 0}}
 </style></head><body>
-<div id="lock"><form id="lf"><h1>Thành Đạt &amp; Lam Điền</h1><div class="sub">FLIGHT VN-1601 · ADMIN</div><input id="lp" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị"><button class="btn">Đăng nhập</button><div id="lerr"></div></form></div>
+<div id="lock"><form id="lf"><h1>Thành Đạt &amp; Lam Điền</h1><div class="sub">FLIGHT ĐĐ-1601 · ADMIN</div><input id="lp" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị"><button class="btn">Đăng nhập</button><div id="lerr"></div></form></div>
 <div class="wrap">
-<h1>Thành Đạt &amp; Lam Điền</h1><div class="sub">FLIGHT VN-1601 · QUẢN LÝ CHECK-IN &amp; LINK MỜI</div>
+<h1>Thành Đạt &amp; Lam Điền</h1><div class="sub">FLIGHT ĐĐ-1601 · QUẢN LÝ CHECK-IN &amp; LINK MỜI</div>
 <div class="tabs"><button class="on" data-t="rsvp">Check-in &amp; Lời chúc</button><button data-t="guest">Tạo link mời</button></div>
 
 <section id="t-rsvp">
@@ -112,7 +112,7 @@ async function start(){
   $('#csv').onclick=()=>{
     const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
     const t='\uFEFFTên hành khách,Trạng thái,Số ghế,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend==='co'?'Sẵn sàng cất cánh':'Gửi lời chúc từ xa',r.attend==='co'?(+r.count||1):0,r.wish,fmt(r.t)].map(c).join(',')).join('\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='rsvp-thanh-dat-vn1601.csv';a.click();
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='rsvp-thanh-dat-dd1601.csv';a.click();
   };
   const KEY='thanhdat_guests';let gs=[];try{gs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(gs))}catch(e){}};
