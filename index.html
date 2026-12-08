@@ -437,10 +437,36 @@ button{cursor:pointer}
 
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:12.5px;opacity:0;pointer-events:none;transition:.28s;z-index:95}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ==================== SMOOTH SCROLL REVEAL & PROGRESS ==================== */
+#scrollBar{
+  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:92;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold2),#F4DC9F);
+  transform-origin:left center;transform:scaleX(0);
+  box-shadow:0 0 8px rgba(212,175,106,.55);
+  transition:transform .08s linear;
+}
+.has-rv [data-rv]{
+  opacity:0;transform:translate3d(0,24px,0) scale(.985);
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform;
+}
+.has-rv [data-rv="left"]{transform:translate3d(-20px,14px,0)}
+.has-rv [data-rv="right"]{transform:translate3d(20px,14px,0)}
+.has-rv [data-rv="pop"]{transform:translate3d(0,18px,0) scale(.94)}
+.has-rv [data-rv].in{opacity:1;transform:none}
+.has-rv [data-rv].in .leg-dot{animation:dotPop .55s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes dotPop{from{transform:scale(.45);opacity:.2}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .has-rv [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+  #scrollBar{display:none}
+}
 </style>
 </head>
 <body class="locked">
 
+<div id="scrollBar" aria-hidden="true"></div>
 <div class="preview-badge">Bản xem thử / Demo</div>
 
 <!-- ==================== REALISTIC 3D WEDDING PASSPORT ==================== -->
@@ -848,11 +874,71 @@ function openPassport(){
   if(opened)return;opened=true;
   $('#ppStage').classList.add('opened');
   $('#pp').classList.add('open');
-  setTimeout(()=>{$('#intro').classList.add('done');document.body.classList.remove('locked');fit()},1650);
+  setTimeout(()=>{$('#intro').classList.add('done');document.body.classList.remove('locked');fit();revealVisible()},1650);
   setTimeout(()=>$('#intro').remove(),2650);
 }
 $('#ppStage').onclick=openPassport;
 $('#ppStage').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPassport()}};
+
+/* Smooth scroll-reveal, stagger, progress bar & subtle sky parallax */
+document.documentElement.classList.add('has-rv');
+const rvSpecs=[
+  ['.ticket','up',0],['.tk-cell','pop',65],['.venue-card','up',0],
+  ['.fam-title','up',0],['.fam-grid','up',80],['.ceremony-pill','pop',120],
+  ['.sec .card','up',0],['.duo-card:first-child','left',60],['.duo-card:last-child','right',140],
+  ['.cd-box','pop',65],['.leg','left',90],['.footer-sky > :not(.cloud-wisp)','up',90]
+];
+rvSpecs.forEach(([sel,dir,step])=>{
+  all(sel).forEach((el,i)=>{
+    if(!el.hasAttribute('data-rv'))el.setAttribute('data-rv',dir);
+    if(step&&!el.style.transitionDelay){
+      const d=(sel==='.tk-cell'||sel==='.cd-box'||sel==='.leg'||sel==='.footer-sky > :not(.cloud-wisp)')?(i*step):step;
+      el.style.transitionDelay=d+'ms';
+    }
+  });
+});
+const rvEls=all('[data-rv]');
+function revealVisible(){
+  const vh=innerHeight||844;
+  const atEnd=(scrollY||pageYOffset||0)+vh>=document.documentElement.scrollHeight-24;
+  rvEls.forEach(el=>{
+    if(el.classList.contains('in'))return;
+    const r=el.getBoundingClientRect();
+    if(atEnd||r.top<vh*0.95)el.classList.add('in');
+  });
+}
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:0.08,rootMargin:'0px 0px -24px 0px'});
+  rvEls.forEach(el=>io.observe(el));
+}else{rvEls.forEach(el=>el.classList.add('in'))}
+
+const scrollBar=$('#scrollBar'),heroBg=$('.hero-sky'),heroIn=$('.heart-contrail'),footerSky=$('.footer-sky');
+let rafScroll=0;
+function onScrollFrame(){
+  rafScroll=0;
+  const y=scrollY||pageYOffset||0;
+  const max=(document.documentElement.scrollHeight-innerHeight)||1;
+  if(scrollBar)scrollBar.style.transform=`scaleX(${Math.min(1,Math.max(0,y/max)).toFixed(4)})`;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    if(heroIn&&y<650)heroIn.style.transform=`translate3d(0,${(-y*0.06).toFixed(1)}px,0)`;
+    if(heroBg&&y<700){
+      const names=$('.hero-names');
+      if(names)names.style.transform=`translate3d(0,${(y*0.08).toFixed(1)}px,0)`;
+    }
+    if(footerSky){
+      const fr=footerSky.getBoundingClientRect();
+      if(fr.top<innerHeight&&fr.bottom>0){
+        const p=(innerHeight-fr.top)/(innerHeight+fr.height);
+        footerSky.style.backgroundPosition=`center ${(40+p*22).toFixed(1)}%`;
+      }
+    }
+  }
+  revealVisible();
+}
+addEventListener('scroll',()=>{if(!rafScroll)rafScroll=requestAnimationFrame(onScrollFrame)},{passive:true});
+revealVisible();
 
 $('#copyInvite').onclick=()=>{
   const who=guestName?('Kính gửi '+guestName):'Kính gửi quý gia đình';
